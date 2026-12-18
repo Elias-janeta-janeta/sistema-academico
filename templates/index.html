@@ -1,11 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <title>Sistema Académico</title>
 </head>
 <body>
   <h1>Sistema Académico</h1>
   <p>Página inicial del proyecto.</p>
+
+  <form method="post">
+    <label for="nombre">Nombre del estudiante:</label>
+    <input id="nombre" name="nombre" type="text" required>
+
+    <label for="carrera">Carrera:</label>
+    <input id="carrera" name="carrera" type="text" required>
+
+    <button type="submit">Registrar estudiante</button>
+  </form>
+
+  <h2>Estudiantes registrados ({{ estudiantes|length }})</h2>
+  <ul>
+    {% for est in estudiantes %}
+      <li>{{ est.nombre }} — {{ est.carrera }}</li>
+    {% else %}
+      <li>Aún no hay estudiantes registrados.</li>
+    {% endif %}
+  </ul>
 </body>
 </html>
