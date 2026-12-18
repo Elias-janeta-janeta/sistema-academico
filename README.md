@@ -1,2 +1,1 @@
-# sistema-academico
-proyecto sistema academico
+Autor: dany elias janeta janeta 
