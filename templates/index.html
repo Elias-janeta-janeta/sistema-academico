@@ -1,30 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <title>Sistema Académico</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 12px; }
+    input, button { padding: 6px; margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 6px; text-align: center; }
+    .error { color: red; font-weight: bold; }
+  </style>
 </head>
 <body>
   <h1>Sistema Académico</h1>
-  <p>Página inicial del proyecto.</p>
-
-  <form method="post">
-    <label for="nombre">Nombre del estudiante:</label>
-    <input id="nombre" name="nombre" type="text" required>
-
-    <label for="carrera">Carrera:</label>
-    <input id="carrera" name="carrera" type="text" required>
-
-    <button type="submit">Registrar estudiante</button>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  <form method="POST">
+    <input type="text" name="nombre" placeholder="Nombre" required value="{{ request.form.nombre or '' }}">
+    <input type="number" step="0.01" min="0" max="10" name="medio_ciclo" placeholder="Medio ciclo" required value="{{ request.form.medio_ciclo or '' }}">
+    <input type="number" step="0.01" min="0" max="10" name="fin_ciclo" placeholder="Fin de ciclo" required value="{{ request.form.fin_ciclo or '' }}">
+    <input type="number" step="0.01" min="0" max="100" name="asistencia" placeholder="Asistencia %" required value="{{ request.form.asistencia or '' }}">
+    <input type="number" step="0.01" min="0" max="10" name="recuperacion" placeholder="Recuperación" value="{{ request.form.recuperacion or '' }}">
+    <button type="submit">Guardar</button>
   </form>
-
-  <h2>Estudiantes registrados ({{ estudiantes|length }})</h2>
-  <ul>
-    {% for est in estudiantes %}
-      <li>{{ est.nombre }} — {{ est.carrera }}</li>
-    {% else %}
-      <li>Aún no hay estudiantes registrados.</li>
+  <p>
+    Total: <b>{{ total_estudiantes }}</b> |
+    Aprobados: <b>{{ aprobados }}</b> |
+    Reprobados: <b>{{ reprobados }}</b>
+  </p>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Medio</th>
+      <th>Fin</th>
+      <th>Asistencia</th>
+      <th>Promedio</th>
+      <th>Rec.</th>
+      <th>Final</th>
+      <th>Resultado</th>
+    </tr>
+    {% for e in estudiantes %}
+    <tr>
+      <td>{{ e[0] }}</td>
+      <td>{{ e[1] }}</td>
+      <td>{{ e[2] }}</td>
+      <td>{{ e[3] }}</td>
+      <td>{{ e[4] }}%</td>
+      <td>{{ e[5] }}</td>
+      <td>{{ e[6] if e[6] is not none else '-' }}</td>
+      <td>{{ e[7] }}</td>
+      <td>{{ e[8] }}</td>
+    </tr>
     {% endfor %}
-  </ul>
+  </table>
 </body>
 </html>
